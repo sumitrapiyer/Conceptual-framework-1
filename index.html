@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conceptual Frameworks — Complete Teaching Lesson</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap');
+
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #1a1814;
+  --ink2: #3d3a35;
+  --ink3: #7a7570;
+  --border: #e2dfd8;
+  --border2: #ccc9c2;
+  --accent: #2c4a7c;
+
+  --iv:   #1a56a0; --iv-bg:   #eef4fc; --iv-lt: #c3d9f5;
+  --dv:   #1a7a45; --dv-bg:   #edfaf3; --dv-lt: #b6ead0;
+  --med:  #7c2d9e; --med-bg:  #f9f0ff; --med-lt: #e2c4f8;
+  --mod:  #b84c12; --mod-bg:  #fff5ee; --mod-lt: #fad0b3;
+  --lat:  #b81249; --lat-bg:  #fff0f5; --lat-lt: #f9bed3;
+  --ctrl: #0e7490; --ctrl-bg: #eefafe; --ctrl-lt: #b8e9f7;
+  --conf: #b45309; --conf-bg: #fffbeb; --conf-lt: #fed7aa;
+  --cov:  #5b21b6; --cov-bg:  #f6f1ff; --cov-lt: #ddd0fa;
+  --theo: #374151; --theo-bg: #f3f4f6; --theo-lt: #d1d5db;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.68; }
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── HEADER ── */
+header { border-bottom: 3px double var(--ink); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+header h1 { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.2; margin-bottom: 0.5rem; }
+header .sub { font-size: 14px; color: var(--ink3); font-weight: 300; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ── NAV ── */
+.nav-wrap { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--border); padding: 0.75rem 0; margin-bottom: 2rem; }
+nav { display: flex; gap: 5px; flex-wrap: wrap; }
+nav button { font-family: 'Source Sans 3', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 13px; border-radius: 3px; border: 1.5px solid var(--border2); background: transparent; color: var(--ink3); cursor: pointer; transition: all 0.15s; }
+nav button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+nav button:hover:not(.active) { background: var(--surface); color: var(--ink); }
+
+/* ── SECTIONS ── */
+.section { display: none; animation: fadeUp 0.25s ease; }
+.section.active { display: block; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ── TYPOGRAPHY ── */
+h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 0.5rem; letter-spacing: -0.3px; }
+h3 { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin: 2.5rem 0 1rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--border); }
+h4 { font-size: 15px; font-weight: 600; margin-bottom: 0.35rem; color: var(--ink); }
+p { font-size: 14.5px; color: var(--ink2); margin-bottom: 0.7rem; line-height: 1.75; }
+.lead { font-size: 16px; color: var(--ink2); margin-bottom: 1.5rem; line-height: 1.8; border-left: 3px solid var(--ink); padding-left: 1rem; }
+strong { color: var(--ink); font-weight: 600; }
+em { color: var(--ink3); }
+.cite { font-size: 12px; color: var(--ink3); font-style: italic; margin-top: 0.4rem; }
+
+/* ── CARDS ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.1rem 1.3rem; margin-bottom: 0.9rem; }
+.card-bad  { border-left: 4px solid #ef4444; border-radius: 0 8px 8px 0; }
+.card-good { border-left: 4px solid #22c55e; border-radius: 0 8px 8px 0; }
+.card-note { border-left: 4px solid var(--accent); background: #f0f4fb; }
+.card-warn { border-left: 4px solid #f59e0b; background: #fffcf0; }
+.card-theory { border-left: 4px solid var(--theo); background: var(--theo-bg); }
+
+/* ── BADGES ── */
+.badge { font-size: 10px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; display: inline-block; margin-bottom: 8px; }
+.b-bad  { background: #fee2e2; color: #991b1b; }
+.b-good { background: #dcfce7; color: #166534; }
+.b-note { background: #dbeafe; color: #1e40af; }
+.b-warn { background: #fef3c7; color: #92400e; }
+.b-iv   { background: var(--iv-bg); color: var(--iv); }
+.b-dv   { background: var(--dv-bg); color: var(--dv); }
+.b-med  { background: var(--med-bg); color: var(--med); }
+.b-mod  { background: var(--mod-bg); color: var(--mod); }
+.b-lat  { background: var(--lat-bg); color: var(--lat); }
+.b-theo { background: var(--theo-bg); color: var(--theo); border: 1px solid var(--border); }
+
+/* ── GRIDS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
+@media(max-width:680px) { .g2,.g3 { grid-template-columns: 1fr; } }
+
+/* ── TABLES ── */
+.tbl { overflow-x: auto; margin: 1rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { background: var(--ink); color: #fff; text-align: left; padding: 9px 12px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink2); }
+tr:last-child td { border-bottom: none; }
+tr:nth-child(even) td { background: #faf9f7; }
+.td-iv  { background: var(--iv-bg)  !important; color: var(--iv)  !important; font-weight: 600; }
+.td-dv  { background: var(--dv-bg)  !important; color: var(--dv)  !important; font-weight: 600; }
+.td-med { background: var(--med-bg) !important; color: var(--med) !important; font-weight: 600; }
+.td-mod { background: var(--mod-bg) !important; color: var(--mod) !important; font-weight: 600; }
+.td-lat { background: var(--lat-bg) !important; color: var(--lat) !important; font-weight: 600; }
+.td-ctrl{ background: var(--ctrl-bg)!important; color: var(--ctrl)!important; font-weight: 600; }
+.td-conf{ background: var(--conf-bg)!important; color: var(--conf)!important; font-weight: 600; }
+.td-cov { background: var(--cov-bg) !important; color: var(--cov) !important; font-weight: 600; }
+
+/* ── ACCORDION ── */
+.acc { border: 1px solid var(--border); border-radius: 7px; margin-bottom: 8px; overflow: hidden; }
+.acc-head { width: 100%; text-align: left; background: var(--surface); border: none; padding: 13px 16px; font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; transition: background 0.15s; }
+.acc-head:hover { background: var(--bg); }
+.acc-head .ic { font-size: 20px; color: var(--ink3); flex-shrink: 0; transition: transform 0.2s; font-weight: 300; line-height: 1; }
+.acc-head.open .ic { transform: rotate(45deg); }
+.acc-body { display: none; padding: 16px; background: var(--bg); border-top: 1px solid var(--border); font-size: 14px; line-height: 1.75; color: var(--ink2); }
+.acc-body.open { display: block; }
+
+/* ── FRAMEWORK DIAGRAMS ── */
+.diagram-box { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin: 1.5rem 0; overflow-x: auto; }
+svg { font-family: 'Source Sans 3', system-ui, sans-serif; }
+
+/* ── CHIPS ── */
+.chip { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 9px; border-radius: 3px; margin: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.5rem 0 0.8rem; }
+
+/* ── OPERATIONALIZATION BOX ── */
+.op-box { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+.op-head { padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.op-body { padding: 10px 14px; font-size: 13px; color: var(--ink2); line-height: 1.7; border-top: 1px solid var(--border); }
+.op-row { display: grid; grid-template-columns: 160px 1fr; gap: 8px; margin-bottom: 6px; font-size: 12.5px; }
+.op-label { color: var(--ink3); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; padding-top: 2px; }
+
+/* ── CONCEPT MAP KEY ── */
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 0.75rem 0 1.25rem; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink2); }
+.legend-dot { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+/* ── STEP LIST ── */
+.steps { counter-reset: step; margin: 1rem 0; }
+.step { display: flex; gap: 14px; margin-bottom: 1rem; align-items: flex-start; }
+.step-num { counter-increment: step; content: counter(step); background: var(--ink); color: #fff; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.step-num::before { content: counter(step); }
+.step-body h4 { margin-bottom: 0.25rem; }
+
+/* ── FRAMEWORK VISUAL CARDS ── */
+.fw-card { border: 2px solid; border-radius: 10px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+
+/* ── PULL QUOTE ── */
+.pull { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--accent); margin: 1.5rem 0; padding: 1rem 1.5rem; border-left: 4px solid var(--accent); line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="sub">Teaching material · Research methodology · Agentic AI / EdTech focus</div>
+  <h1>Conceptual Frameworks,<br>Latent Variables &amp; Operationalization</h1>
+</header>
+
+<div class="nav-wrap">
+<nav id="nav">
+  <button class="active" onclick="show('s1',this)">1. What is a framework?</button>
+  <button onclick="show('s2',this)">2. Types of frameworks</button>
+  <button onclick="show('s3',this)">3. Building a framework</button>
+  <button onclick="show('s4',this)">4. Latent variables</button>
+  <button onclick="show('s5',this)">5. RQ → H mapping</button>
+  <button onclick="show('s6',this)">6. Operationalization</button>
+  <button onclick="show('s7',this)">7. Full worked examples</button>
+  <button onclick="show('s8',this)">8. Common mistakes</button>
+</nav>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 1 — WHAT IS A CONCEPTUAL FRAMEWORK?
+════════════════════════════════════════════════ -->
+<div id="s1" class="section active">
+<h2>What is a conceptual framework?</h2>
+<p class="lead">A conceptual framework is a visual and written argument — a map of the concepts in your study, how they relate, and why you believe those relationships exist. It is not a summary of literature. It is your <strong>own theoretical position</strong>, built from existing theory and literature, about the phenomenon you are studying.</p>
+
+<div class="pull">"A conceptual framework is the researcher's own position on the problem — it explains graphically or in narrative form the key factors, constructs, or variables and their presumed relationships." — Miles, Huberman &amp; Saldaña (2014)</div>
+
+<p>Creswell (2014) distinguishes between a <strong>theoretical framework</strong> (a pre-existing named theory from the literature that underpins your study) and a <strong>conceptual framework</strong> (your own synthesis of theory + literature + logic to explain what you expect to find and why). Both matter. Many studies use both.</p>
+
+<h3>Three questions a conceptual framework must answer</h3>
+<div class="g3">
+  <div class="card">
+    <h4>1. What?</h4>
+    <p style="font-size:13.5px">Which concepts and constructs are in your study? What do you mean by each one? This requires <strong>conceptual definitions</strong> — theory-based, literature-grounded meanings.</p>
+  </div>
+  <div class="card">
+    <h4>2. How?</h4>
+    <p style="font-size:13.5px">How do these concepts relate to each other? Which is the cause? Which is the outcome? Is there a mechanism in between? Is there something that changes the relationship?</p>
+  </div>
+  <div class="card">
+    <h4>3. Why?</h4>
+    <p style="font-size:13.5px">Why do you expect these relationships? Which theory predicts this? What empirical evidence from previous studies supports these connections? The "why" is what separates a framework from a guess.</p>
+  </div>
+</div>
+
+<h3>Conceptual framework vs theoretical framework — the distinction</h3>
+<div class="tbl"><table>
+<tr><th>Feature</th><th>Theoretical Framework</th><th>Conceptual Framework</th></tr>
+<tr><td>Source</td><td>A named existing theory (TAM, SDT, Vygotsky's ZPD, Bandura's SCT)</td><td>Researcher's synthesis of multiple theories + literature</td></tr>
+<tr><td>Originality</td><td>Borrowed — you apply it</td><td>Created — you build it for this study</td></tr>
+<tr><td>Function</td><td>Provides the lens and vocabulary</td><td>Specifies the relationships you will test or explore</td></tr>
+<tr><td>Must cite?</td><td>Yes — the original theory authors</td><td>Yes — each component has a literature source</td></tr>
+<tr><td>AI/EdTech example</td><td>TAM (Davis 1989) explains technology acceptance via perceived usefulness + ease of use</td><td>Your framework shows how TAM + SDT + trust literature together explain AI tutor adoption</td></tr>
+</table></div>
+
+<div class="card card-note">
+  <span class="badge b-note">key insight</span>
+  <p style="margin:0">A conceptual framework is a <strong>claim</strong>. It says: "I believe that X relates to Y through Z, and that A moderates this, because theories B and C and studies D and E suggest this." Your entire methodology — your RQ, your variables, your instruments, your analysis — must flow from this claim.</p>
+</div>
+
+<h3>What a conceptual framework is NOT</h3>
+<div class="g2">
+  <div class="card card-bad">
+    <span class="badge b-bad">not a framework</span>
+    <h4>A literature review map</h4>
+    <p style="font-size:13.5px">"AI has been studied in many ways. Researchers have looked at outcomes, trust, and motivation." This is a topic summary — it describes what others have done without positioning YOUR study's logic.</p>
+  </div>
+  <div class="card card-bad">
+    <span class="badge b-bad">not a framework</span>
+    <h4>A methodology flowchart</h4>
+    <p style="font-size:13.5px">"Data will be collected via surveys → analysed using regression." This describes your methods. A conceptual framework is about concepts and their relationships — NOT about how you will collect data.</p>
+  </div>
+</div>
+<div class="g2">
+  <div class="card card-bad">
+    <span class="badge b-bad">not a framework</span>
+    <h4>A box-and-arrow decoration</h4>
+    <p style="font-size:13.5px">Drawing boxes around words with random arrows. If you cannot explain in writing what each arrow means and cite a source for it, the diagram is decoration — not science.</p>
+  </div>
+  <div class="card card-good">
+    <span class="badge b-good">this is a framework</span>
+    <h4>A theoretically grounded relationship map</h4>
+    <p style="font-size:13.5px">Every box = a defined construct with a conceptual definition from theory. Every arrow = a predicted relationship with a theoretical or empirical basis. Every relationship is falsifiable.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 2 — TYPES OF FRAMEWORKS
+════════════════════════════════════════════════ -->
+<div id="s2" class="section">
+<h2>Types of conceptual frameworks</h2>
+<p class="lead">Not all studies use the same type of framework. The type depends on your study design (quantitative/qualitative/mixed), your RQ type (exploratory/explanatory/descriptive), and the maturity of the field (how much theory already exists).</p>
+
+<h3>Type 1 — Variable-based (quantitative)</h3>
+<p>Used in quantitative studies. Shows IVs, DVs, mediators, moderators as boxes with directional arrows. Each arrow = a hypothesis. This is the most common type in EdTech and AI education research.</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 720 200" style="width:100%;min-width:480px;height:200px">
+  <defs><marker id="ar1" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3d3a35"/></marker>
+  <marker id="arm" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7c2d9e"/></marker>
+  <marker id="aro" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b84c12"/></marker></defs>
+
+  <!-- IV -->
+  <rect x="10" y="75" width="150" height="50" rx="6" fill="#eef4fc" stroke="#1a56a0" stroke-width="1.5"/>
+  <text x="85" y="97" text-anchor="middle" fill="#1a56a0" font-size="11" font-weight="700">IV</text>
+  <text x="85" y="113" text-anchor="middle" fill="#1a56a0" font-size="10.5">AI scaffolding autonomy</text>
+
+  <!-- MEDIATOR -->
+  <ellipse cx="360" cy="60" rx="115" ry="38" fill="#f9f0ff" stroke="#7c2d9e" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="360" y="53" text-anchor="middle" fill="#7c2d9e" font-size="10" font-weight="700">MEDIATOR (latent)</text>
+  <text x="360" y="68" text-anchor="middle" fill="#7c2d9e" font-size="11">Metacognitive awareness</text>
+  <text x="360" y="83" text-anchor="middle" fill="#a78bfa" font-size="9" font-style="italic">MAI scale — 52 items</text>
+
+  <!-- DV -->
+  <rect x="560" y="75" width="150" height="50" rx="6" fill="#edfaf3" stroke="#1a7a45" stroke-width="1.5"/>
+  <text x="635" y="97" text-anchor="middle" fill="#1a7a45" font-size="11" font-weight="700">DV</text>
+  <text x="635" y="113" text-anchor="middle" fill="#1a7a45" font-size="10.5">Self-regulation (MSLQ)</text>
+
+  <!-- MODERATOR -->
+  <rect x="280" y="148" width="160" height="42" rx="6" fill="#fff5ee" stroke="#b84c12" stroke-width="1.5"/>
+  <text x="360" y="165" text-anchor="middle" fill="#b84c12" font-size="10" font-weight="700">MODERATOR</text>
+  <text x="360" y="180" text-anchor="middle" fill="#b84c12" font-size="10.5">Learning style (VARK)</text>
+
+  <!-- Arrows -->
+  <line x1="160" y1="93" x2="243" y2="73" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ar1)"/>
+  <line x1="475" y1="73" x2="558" y2="90" stroke="#7c2d9e" stroke-width="1.5" marker-end="url(#arm)"/>
+  <line x1="160" y1="100" x2="558" y2="100" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#ar1)"/>
+  <line x1="360" y1="148" x2="360" y2="100" stroke="#b84c12" stroke-width="1.5" marker-end="url(#aro)"/>
+
+  <!-- Labels -->
+  <text x="195" y="70" fill="#3d3a35" font-size="9" font-style="italic">a path</text>
+  <text x="492" y="79" fill="#7c2d9e" font-size="9" font-style="italic">b path</text>
+  <text x="350" y="93" fill="#94a3b8" font-size="9" font-style="italic">c′ direct</text>
+  <text x="375" y="134" fill="#b84c12" font-size="9" font-style="italic">moderates IV→DV</text>
+</svg>
+<p class="cite">Variable-based framework: every box is a measurable construct; every arrow is a hypothesis; moderator changes the strength/direction of the main relationship; mediator carries the mechanism.</p>
+</div>
+
+<h3>Type 2 — Theory-driven (applying an existing named theory)</h3>
+<p>You take a well-established theory and use it as the lens for your study. Your RQ, constructs, and hypotheses are all derived from that theory's propositions.</p>
+
+<div class="g2">
+  <div class="fw-card" style="border-color:#1a56a0;background:#f8fbff">
+    <div class="chips"><span class="chip" style="background:var(--iv-bg);color:var(--iv)">TAM</span><span class="chip" style="background:var(--theo-bg);color:var(--theo)">EdTech adoption</span></div>
+    <h4>Technology Acceptance Model (Davis 1989)</h4>
+    <p style="font-size:13.5px"><strong>Theory says:</strong> Perceived Usefulness (PU) and Perceived Ease of Use (PEOU) determine intention to use technology, which predicts actual use.</p>
+    <p style="font-size:13.5px"><strong>Your application:</strong> Replace "technology" with "agentic AI tutor." Test whether students' perceived usefulness of the AI agent predicts their intention to use it — and whether AI transparency predicts PEOU.</p>
+    <p class="cite">Davis, F.D. (1989). Perceived usefulness, perceived ease of use, and user acceptance of information technology. MIS Quarterly, 13(3), 319–340.</p>
+  </div>
+  <div class="fw-card" style="border-color:#1a7a45;background:#f4fdf7">
+    <div class="chips"><span class="chip" style="background:var(--dv-bg);color:var(--dv)">SDT</span><span class="chip" style="background:var(--theo-bg);color:var(--theo)">Motivation</span></div>
+    <h4>Self-Determination Theory (Deci &amp; Ryan 1985)</h4>
+    <p style="font-size:13.5px"><strong>Theory says:</strong> Human motivation depends on satisfying three basic needs: Autonomy, Competence, and Relatedness. Satisfaction of these needs produces intrinsic motivation.</p>
+    <p style="font-size:13.5px"><strong>Your application:</strong> Does an agentic AI tutor (with high autonomy support) satisfy the autonomy need, leading to intrinsic motivation in learning? The AI's scaffolding style is operationalised as autonomy support vs control.</p>
+    <p class="cite">Deci, E.L. &amp; Ryan, R.M. (1985). Intrinsic motivation and self-determination in human behavior. Springer.</p>
+  </div>
+</div>
+
+<div class="g2">
+  <div class="fw-card" style="border-color:#7c2d9e;background:#fcf7ff">
+    <div class="chips"><span class="chip" style="background:var(--med-bg);color:var(--med)">Vygotsky</span><span class="chip" style="background:var(--theo-bg);color:var(--theo)">Scaffolding</span></div>
+    <h4>Zone of Proximal Development (Vygotsky 1978)</h4>
+    <p style="font-size:13.5px"><strong>Theory says:</strong> Learning occurs in the zone between what a learner can do alone and what they can do with guidance. Effective scaffolding operates in this zone.</p>
+    <p style="font-size:13.5px"><strong>Your application:</strong> Agentic AI acts as the "more knowledgeable other." The AI's adaptive difficulty level operationalises ZPD alignment. Students operating in their ZPD show greater learning gains.</p>
+    <p class="cite">Vygotsky, L.S. (1978). Mind in society. Harvard University Press.</p>
+  </div>
+  <div class="fw-card" style="border-color:#b84c12;background:#fff8f4">
+    <div class="chips"><span class="chip" style="background:var(--mod-bg);color:var(--mod)">Bandura</span><span class="chip" style="background:var(--theo-bg);color:var(--theo)">Agency</span></div>
+    <h4>Social Cognitive Theory / Self-Efficacy (Bandura 1986)</h4>
+    <p style="font-size:13.5px"><strong>Theory says:</strong> Self-efficacy — belief in one's capacity to succeed — mediates the relationship between experiences and performance outcomes. Mastery experiences are the strongest predictor of self-efficacy.</p>
+    <p style="font-size:13.5px"><strong>Your application:</strong> AI feedback that produces mastery experiences (correct answers with explanations) increases AI-specific self-efficacy, which mediates the AI→performance relationship.</p>
+    <p class="cite">Bandura, A. (1986). Social foundations of thought and action. Prentice Hall.</p>
+  </div>
+</div>
+
+<h3>Type 3 — Emergent / Grounded (qualitative)</h3>
+<p>In qualitative studies (grounded theory, phenomenology), the framework is not built <em>before</em> data collection — it emerges <em>from</em> the data. You enter with a loose conceptual map based on existing work, but you allow the framework to be shaped by what participants tell you.</p>
+
+<div class="card card-theory">
+  <span class="badge b-theo">qualitative approach</span>
+  <h4>Example: Framework for AI tutor trust in Indian secondary schools</h4>
+  <p style="font-size:13.5px"><strong>Before the study (initial sensitising concepts from literature):</strong> Trust, transparency, autonomy, teacher identity, institutional support.</p>
+  <p style="font-size:13.5px"><strong>After data collection (emergent framework):</strong> The grounded theory produces a model with three phases — <em>Initial Scepticism → Conditional Engagement → Relational Trust</em> — shaped by local conditions (curriculum pressure, principal support, parental expectations) that were NOT in the initial literature map.</p>
+  <p style="font-size:13.5px"><strong>The emergent framework IS the contribution.</strong> Nobody else had named these three phases or the local conditions before.</p>
+</div>
+
+<h3>Type 4 — Process / Stage framework</h3>
+<p>Shows a sequence of stages, phases, or a cycle. Common in design research, implementation studies, and mixed-methods designs.</p>
+
+<div class="diagram-box">
+<svg viewBox="0 0 700 100" style="width:100%;min-width:440px;height:100px">
+  <defs><marker id="ar2" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3d3a35"/></marker></defs>
+  <rect x="5"   y="25" width="120" height="50" rx="6" fill="#eef4fc" stroke="#1a56a0" stroke-width="1.5"/>
+  <text x="65"  y="47" text-anchor="middle" fill="#1a56a0" font-size="11" font-weight="600">Exposure</text>
+  <text x="65"  y="62" text-anchor="middle" fill="#1a56a0" font-size="10">First AI encounter</text>
+
+  <rect x="148" y="25" width="120" height="50" rx="6" fill="#f9f0ff" stroke="#7c2d9e" stroke-width="1.5"/>
+  <text x="208" y="47" text-anchor="middle" fill="#7c2d9e" font-size="11" font-weight="600">Exploration</text>
+  <text x="208" y="62" text-anchor="middle" fill="#7c2d9e" font-size="10">Tentative use</text>
+
+  <rect x="291" y="25" width="120" height="50" rx="6" fill="#fff5ee" stroke="#b84c12" stroke-width="1.5"/>
+  <text x="351" y="47" text-anchor="middle" fill="#b84c12" font-size="11" font-weight="600">Integration</text>
+  <text x="351" y="62" text-anchor="middle" fill="#b84c12" font-size="10">Routine embedding</text>
+
+  <rect x="434" y="25" width="120" height="50" rx="6" fill="#edfaf3" stroke="#1a7a45" stroke-width="1.5"/>
+  <text x="494" y="47" text-anchor="middle" fill="#1a7a45" font-size="11" font-weight="600">Transformation</text>
+  <text x="494" y="62" text-anchor="middle" fill="#1a7a45" font-size="10">Pedagogic change</text>
+
+  <rect x="577" y="25" width="118" height="50" rx="6" fill="#fff0f5" stroke="#b81249" stroke-width="1.5"/>
+  <text x="636" y="47" text-anchor="middle" fill="#b81249" font-size="11" font-weight="600">Advocacy</text>
+  <text x="636" y="62" text-anchor="middle" fill="#b81249" font-size="10">Peer influence</text>
+
+  <line x1="125" y1="50" x2="146" y2="50" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <line x1="268" y1="50" x2="289" y2="50" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <line x1="411" y1="50" x2="432" y2="50" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ar2)"/>
+  <line x1="554" y1="50" x2="575" y2="50" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ar2)"/>
+</svg>
+<p class="cite">Process framework example: AI adoption stages in secondary school teachers (adapted from Hall &amp; Hord's CBAM model). Each stage has observable indicators and is a potential DV or milestone in a longitudinal study.</p>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 3 — BUILDING A FRAMEWORK STEP BY STEP
+════════════════════════════════════════════════ -->
+<div id="s3" class="section">
+<h2>Building a conceptual framework — step by step</h2>
+<p class="lead">There is a systematic process for building a framework that is not a diagram you draw at the end, but the intellectual architecture you construct first — before you decide on instruments or analysis.</p>
+
+<div class="steps">
+  <div class="step"><div class="step-num"></div><div class="step-body">
+    <h4>State the phenomenon and its gap</h4>
+    <p style="font-size:13.5px">Name exactly what you are trying to explain. Write the gap in one sentence. The gap becomes the engine of the framework.</p>
+    <div class="card" style="margin-top:0.25rem;padding:0.75rem 1rem">
+      <p style="font-size:13px;margin:0"><strong>Example:</strong> "We know AI can personalise learning, but we don't know whether the AI's level of autonomy (how much it decides vs. the student decides) affects students' development of self-regulation — or how that effect works."</p>
+    </div>
+  </div></div>
+
+  <div class="step"><div class="step-num"></div><div class="step-body">
+    <h4>Identify the key constructs</h4>
+    <p style="font-size:13.5px">What concepts appear in your gap? List them. Give each a <strong>conceptual definition</strong> — a theory-grounded definition, not a dictionary one. This is the hardest step.</p>
+    <div class="tbl"><table>
+      <tr><th>Construct</th><th>Conceptual definition</th><th>Source</th></tr>
+      <tr><td>AI scaffolding autonomy</td><td>The degree to which the AI agent independently determines learning content, pacing, and feedback without learner control</td><td>Adapted from Kaplan &amp; Haenlein (2019) AI autonomy taxonomy</td></tr>
+      <tr><td>Self-regulated learning</td><td>The metacognitive, motivational, and behavioural processes by which learners control their own learning</td><td>Pintrich (2000); Zimmerman (2002)</td></tr>
+      <tr><td>Metacognitive awareness</td><td>Knowledge and regulation of one's own cognitive processes during learning</td><td>Schraw &amp; Dennison (1994)</td></tr>
+    </table></div>
+  </div></div>
+
+  <div class="step"><div class="step-num"></div><div class="step-body">
+    <h4>Establish the relationships — and justify each one</h4>
+    <p style="font-size:13.5px">For each arrow in your diagram, write a justification sentence citing theory or prior evidence. If you cannot justify an arrow, remove it.</p>
+    <div class="card card-note">
+      <p style="font-size:13px;margin:0"><strong>Arrow: AI autonomy → metacognitive awareness</strong><br>Justification: Vygotsky's ZPD theory suggests that scaffolding that operates in the learner's ZPD promotes self-monitoring. Higher AI autonomy may model metacognitive processes for the learner (Azevedo, 2008). Prior studies show AI tutors increase metacognitive prompting (Roll &amp; Winne, 2015).</p>
+    </div>
+    <div class="card card-note" style="margin-top:0">
+      <p style="font-size:13px;margin:0"><strong>Arrow: Metacognitive awareness → self-regulated learning</strong><br>Justification: Flavell (1979) and Pintrich (2000) both position metacognitive awareness as the foundational process from which self-regulatory behaviour develops. MSLQ validation studies show MAI as a significant predictor of MSLQ subscale scores (Pintrich et al. 1993).</p>
+    </div>
+  </div></div>
+
+  <div class="step"><div class="step-num"></div><div class="step-body">
+    <h4>Add moderators and context variables</h4>
+    <p style="font-size:13.5px">Ask: "Under what conditions does this relationship hold? For whom does it work differently?" These become moderators. Also identify contextual factors (institutional, cultural) that shape the whole model.</p>
+    <div class="card" style="margin-top:0.25rem;padding:0.75rem 1rem">
+      <p style="font-size:13px;margin:0"><strong>Moderator:</strong> Learning style (VARK) — students with different processing preferences may respond differently to AI autonomy levels. A visual learner may benefit more from high-autonomy AI that generates visual scaffolds; a verbal learner may need explicit text-based prompting.<br><strong>Context:</strong> Institutional support for AI use, socioeconomic background, prior technology experience — these frame the outer ring of the model.</p>
+    </div>
+  </div></div>
+
+  <div class="step"><div class="step-num"></div><div class="step-body">
+    <h4>Draw the diagram — last, not first</h4>
+    <p style="font-size:13.5px">Only now draw the visual representation. The diagram is a communication tool for what you have already built in writing. Use consistent conventions: rectangles for observed/measured variables, ovals for latent constructs, solid arrows for hypothesised paths, dashed arrows for direct paths being controlled for.</p>
+  </div></div>
+
+  <div class="step"><div class="step-num"></div><div class="step-body">
+    <h4>Derive your RQs and hypotheses from the framework</h4>
+    <p style="font-size:13.5px">Each arrow in the diagram = one sub-question + one hypothesis. A moderator = one moderation question + one interaction hypothesis. A latent construct = one measurement question + CFA required. The framework generates the research design — not the other way around.</p>
+  </div></div>
+</div>
+
+<h3>Three complete frameworks — built out fully</h3>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Framework A: AI adaptive quiz → learning outcomes (product evaluation) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="chips">
+    <span class="chip" style="background:var(--iv-bg);color:var(--iv)">Quantitative</span>
+    <span class="chip" style="background:var(--dv-bg);color:var(--dv)">RCT</span>
+    <span class="chip" style="background:var(--theo-bg);color:var(--theo)">Theory: ZPD + TAM</span>
+  </div>
+  <p><strong>Theoretical basis:</strong> ZPD (Vygotsky 1978) — adaptive difficulty operates in the student's zone. TAM (Davis 1989) — perceived usefulness of the AI predicts engagement, which mediates learning.</p>
+  <p><strong>Constructs and relationships:</strong></p>
+  <div class="tbl"><table>
+    <tr><th>From</th><th>To</th><th>Relationship type</th><th>Justification</th></tr>
+    <tr><td class="td-iv">Quiz type (AI adaptive vs standard)</td><td class="td-dv">Post-test score</td><td>Direct causal</td><td>Adaptive difficulty aligns with ZPD, producing better encoding (Bloom's mastery learning)</td></tr>
+    <tr><td class="td-iv">Quiz type</td><td class="td-med">Perceived usefulness (latent)</td><td>Causal (a path)</td><td>TAM: features of the system shape perceived usefulness (Davis 1989)</td></tr>
+    <tr><td class="td-med">Perceived usefulness</td><td class="td-dv">Post-test score</td><td>Mediation (b path)</td><td>PU predicts engagement → engagement predicts learning (Appleton 2006)</td></tr>
+    <tr><td class="td-mod">Prior maths ability</td><td>IV→DV path</td><td>Moderator</td><td>Students with weaker prior ability may benefit more from adaptive scaffolding (Pane et al. 2017)</td></tr>
+  </table></div>
+  <div class="diagram-box" style="margin-top:0.75rem">
+  <svg viewBox="0 0 680 160" style="width:100%;min-width:440px;height:160px">
+    <defs><marker id="a5" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3d3a35"/></marker>
+    <marker id="a5p" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#7c2d9e"/></marker>
+    <marker id="a5o" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#b84c12"/></marker></defs>
+    <rect x="10" y="55" width="150" height="50" rx="6" fill="#eef4fc" stroke="#1a56a0" stroke-width="1.5"/>
+    <text x="85" y="76" text-anchor="middle" fill="#1a56a0" font-size="11" font-weight="700">IV: Quiz type</text>
+    <text x="85" y="91" text-anchor="middle" fill="#1a56a0" font-size="10">AI adaptive vs standard</text>
+    <text x="85" y="104" text-anchor="middle" fill="#1a56a0" font-size="9">[nominal, 2-group]</text>
+    <ellipse cx="340" cy="45" rx="120" ry="35" fill="#f9f0ff" stroke="#7c2d9e" stroke-width="1.5" stroke-dasharray="5,3"/>
+    <text x="340" y="37" text-anchor="middle" fill="#7c2d9e" font-size="10" font-weight="700">MEDIATOR (latent)</text>
+    <text x="340" y="52" text-anchor="middle" fill="#7c2d9e" font-size="11">Perceived usefulness</text>
+    <text x="340" y="66" text-anchor="middle" fill="#a78bfa" font-size="9" font-style="italic">TAM scale — 4 items (Davis 1989)</text>
+    <rect x="522" y="55" width="150" height="50" rx="6" fill="#edfaf3" stroke="#1a7a45" stroke-width="1.5"/>
+    <text x="597" y="76" text-anchor="middle" fill="#1a7a45" font-size="11" font-weight="700">DV: Post-test</text>
+    <text x="597" y="91" text-anchor="middle" fill="#1a7a45" font-size="10">CBSE format score</text>
+    <text x="597" y="104" text-anchor="middle" fill="#1a7a45" font-size="9">[continuous, 0–100]</text>
+    <rect x="260" y="120" width="160" height="36" rx="6" fill="#fff5ee" stroke="#b84c12" stroke-width="1.5"/>
+    <text x="340" y="134" text-anchor="middle" fill="#b84c12" font-size="10" font-weight="700">MOD: Prior maths ability</text>
+    <text x="340" y="148" text-anchor="middle" fill="#b84c12" font-size="9">pre-test score [covariate/moderator]</text>
+    <line x1="160" y1="72" x2="218" y2="57" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#a5)"/>
+    <line x1="460" y1="57" x2="520" y2="72" stroke="#7c2d9e" stroke-width="1.5" marker-end="url(#a5p)"/>
+    <line x1="160" y1="82" x2="520" y2="82" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a5)"/>
+    <line x1="340" y1="120" x2="340" y2="82" stroke="#b84c12" stroke-width="1.5" marker-end="url(#a5o)"/>
+    <text x="183" y="53" fill="#3d3a35" font-size="8" font-style="italic">a path</text>
+    <text x="466" y="62" fill="#7c2d9e" font-size="8" font-style="italic">b path</text>
+    <text x="322" y="78" fill="#94a3b8" font-size="8" font-style="italic">c′</text>
+  </svg></div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Framework B: GenAI use → academic integrity — social-cognitive model <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="chips">
+    <span class="chip" style="background:var(--iv-bg);color:var(--iv)">Survey + mediation</span>
+    <span class="chip" style="background:var(--theo-bg);color:var(--theo)">Theory: SCT + Identity theory</span>
+  </div>
+  <p><strong>Theoretical basis:</strong> Bandura's SCT (1986) — behaviour is shaped by environmental cues (peer norms), personal factors (self-efficacy, identity), and behaviour itself (feedback loop). Identity theory (Stets &amp; Burke 2000) — academic identity regulates behaviour to be consistent with one's self-concept as a student.</p>
+  <p><strong>Framework logic:</strong> Peer GenAI norms (IV) → reduce academic integrity identity (mediator, latent) → increase academic misconduct (DV). Discipline moderates — law students have stronger integrity norms than engineering students due to professional socialisation.</p>
+  <div class="tbl"><table>
+    <tr><th>Construct</th><th>Type</th><th>Conceptual definition</th><th>Instrument</th></tr>
+    <tr><td>Peer GenAI norms</td><td class="td-iv">IV</td><td>Perceived prevalence and social acceptability of GenAI use among same-discipline peers</td><td>4-item social norms scale (adapted Schultz 2007)</td></tr>
+    <tr><td>Academic integrity identity (AII)</td><td class="td-med">Mediator — latent</td><td>The degree to which a student's self-concept as a learner is anchored in values of originality and intellectual honesty</td><td>AII scale — 12 items (Brunell 2014); CFA required</td></tr>
+    <tr><td>Academic misconduct</td><td class="td-dv">DV</td><td>Self-reported behaviours that violate institutional assessment policies, including undisclosed AI use</td><td>AMIC scale — 10 items (Marsden 2022)</td></tr>
+    <tr><td>Discipline</td><td class="td-mod">Moderator</td><td>Academic discipline (law / engineering / arts) as a proxy for professional integrity socialisation</td><td>Recorded from student enrolment data</td></tr>
+    <tr><td>Year of study</td><td class="td-cov">Covariate</td><td>Academic year (1–4) — controls for socialisation duration and assessment experience</td><td>Self-report demographic item</td></tr>
+  </table></div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Framework C: Teacher AI adoption — process framework (qualitative) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="chips">
+    <span class="chip" style="background:var(--lat-bg);color:var(--lat)">Qualitative</span>
+    <span class="chip" style="background:var(--theo-bg);color:var(--theo)">Theory: CBAM + Grounded theory</span>
+  </div>
+  <p><strong>Theoretical basis:</strong> CBAM (Concerns-Based Adoption Model, Hall &amp; Hord 1987) — teachers move through predictable stages of concern when adopting innovations. Used as sensitising framework.</p>
+  <p><strong>Framework logic:</strong> Initial sensitising concepts guide interview probes. Emergent categories from coding form the final framework — which may confirm, extend, or challenge CBAM in the AI context.</p>
+  <div class="tbl"><table>
+    <tr><th>Sensitising concept</th><th>Status in framework</th><th>Explored via</th><th>Potential emergent refinement</th></tr>
+    <tr><td>Concern about AI accuracy</td><td class="td-lat">Latent construct — emergent</td><td>Open interview probes on trust and errors</td><td>May split into "pedagogic concern" vs "career threat concern"</td></tr>
+    <tr><td>Institutional support</td><td style="font-weight:600;color:var(--ctrl)">Contextual variable</td><td>Principal interview + policy document analysis</td><td>May emerge as the primary gatekeeping factor</td></tr>
+    <tr><td>Pedagogical identity</td><td class="td-lat">Latent construct — emergent</td><td>Career narrative questions in interview</td><td>May anchor entire trust formation process</td></tr>
+    <tr><td>Prior tech experience</td><td style="font-weight:600;color:var(--cov)">Background variable — purposive sampling</td><td>Demographic questionnaire pre-interview</td><td>Used to ensure maximum variation in sample, not as a predictor</td></tr>
+  </table></div>
+  <div class="card card-note" style="margin-top:0.75rem">
+    <span class="badge b-note">grounded theory note</span>
+    <p style="margin:0;font-size:13.5px">The emergent framework cannot be drawn in full before data collection. What you show in your proposal is the <strong>initial conceptual map</strong> — the sensitising concepts and their provisional relationships. The final framework is shown in the findings chapter after coding is complete.</p>
+  </div>
+</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 4 — LATENT VARIABLES
+════════════════════════════════════════════════ -->
+<div id="s4" class="section">
+<h2>Latent variables — deep dive</h2>
+<p class="lead">Almost every important construct in education and AI research is latent — unobservable, inferred from indicators. Trust, motivation, self-efficacy, anxiety, engagement, identity, intelligence — none of these can be directly seen or counted. Understanding how to handle latent variables is central to research validity.</p>
+
+<h3>The measurement model — what latent variable diagrams mean</h3>
+<p>When you say you are "measuring trust," you are actually measuring responses to items that you believe are caused by (or constitute) trust. The latent variable diagram makes this assumption explicit and testable.</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--lat-bg);border:2px dashed var(--lat)"></div>Latent construct (unobservable)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--surface);border:1.5px solid var(--border2)"></div>Observed indicator (scale item)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f1f5f9;border:1.5px solid #94a3b8"></div>Error term (ε) — unexplained variance</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--iv-bg);border:2px solid var(--iv)"></div>IV (observed/manipulated)</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--dv-bg);border:2px solid var(--dv)"></div>DV (can be latent or observed)</div>
+</div>
+
+<h3>Example 1 — "Trust in AI tutor" (reflective latent)</h3>
+<div class="diagram-box">
+<svg viewBox="0 0 700 310" style="width:100%;min-width:480px;height:310px">
+  <defs>
+    <marker id="al" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5 Z" fill="#b81249"/></marker>
+    <marker id="ae" markerWidth="6" markerHeight="5" refX="1" refY="2.5" orient="auto"><path d="M6,0 L0,2.5 L6,5 Z" fill="#94a3b8"/></marker>
+  </defs>
+  <!-- Latent oval -->
+  <ellipse cx="190" cy="155" rx="120" ry="65" fill="#fff0f5" stroke="#b81249" stroke-width="2" stroke-dasharray="7,4"/>
+  <text x="190" y="140" text-anchor="middle" fill="#b81249" font-size="12" font-weight="700">LATENT</text>
+  <text x="190" y="158" text-anchor="middle" fill="#b81249" font-size="14" font-weight="700">Trust in AI</text>
+  <text x="190" y="175" text-anchor="middle" fill="#b81249" font-size="10" font-style="italic">η (eta) — not observed</text>
+
+  <!-- Indicator boxes -->
+  <rect x="370" y="20"  width="240" height="42" rx="5" fill="#fff" stroke="#e2dfd8" stroke-width="1"/>
+  <text x="380" y="38"  fill="#1a1814" font-size="11" font-weight="600">Q1: I believe this AI gives accurate guidance</text>
+  <text x="380" y="52"  fill="#7a7570" font-size="10">Likert 1–7 · λ₁ (factor loading)</text>
+
+  <rect x="370" y="76"  width="240" height="42" rx="5" fill="#fff" stroke="#e2dfd8" stroke-width="1"/>
+  <text x="380" y="94"  fill="#1a1814" font-size="11" font-weight="600">Q2: This AI acts in my learning interest</text>
+  <text x="380" y="108" fill="#7a7570" font-size="10">Likert 1–7 · λ₂</text>
+
+  <rect x="370" y="132" width="240" height="42" rx="5" fill="#fff" stroke="#e2dfd8" stroke-width="1"/>
+  <text x="380" y="150" fill="#1a1814" font-size="11" font-weight="600">Q3: I'm comfortable with AI recommendations</text>
+  <text x="380" y="164" fill="#7a7570" font-size="10">Likert 1–7 · λ₃</text>
+
+  <rect x="370" y="188" width="240" height="42" rx="5" fill="#fff" stroke="#e2dfd8" stroke-width="1"/>
+  <text x="380" y="206" fill="#1a1814" font-size="11" font-weight="600">Q4: This AI's explanations are transparent</text>
+  <text x="380" y="220" fill="#7a7570" font-size="10">Likert 1–7 · λ₄</text>
+
+  <rect x="370" y="244" width="240" height="42" rx="5" fill="#fff" stroke="#e2dfd8" stroke-width="1"/>
+  <text x="380" y="262" fill="#1a1814" font-size="11" font-weight="600">Q5: I would rely on this AI again</text>
+  <text x="380" y="276" fill="#7a7570" font-size="10">Likert 1–7 · λ₅</text>
+
+  <!-- Arrows latent → indicators -->
+  <line x1="310" y1="130" x2="368" y2="47"  stroke="#b81249" stroke-width="1.5" marker-end="url(#al)"/>
+  <line x1="310" y1="140" x2="368" y2="100" stroke="#b81249" stroke-width="1.5" marker-end="url(#al)"/>
+  <line x1="310" y1="155" x2="368" y2="153" stroke="#b81249" stroke-width="1.5" marker-end="url(#al)"/>
+  <line x1="310" y1="168" x2="368" y2="207" stroke="#b81249" stroke-width="1.5" marker-end="url(#al)"/>
+  <line x1="300" y1="185" x2="368" y2="261" stroke="#b81249" stroke-width="1.5" marker-end="url(#al)"/>
+
+  <!-- Error terms -->
+  <text x="614" y="45"  fill="#94a3b8" font-size="10">ε₁</text>
+  <text x="614" y="101" fill="#94a3b8" font-size="10">ε₂</text>
+  <text x="614" y="157" fill="#94a3b8" font-size="10">ε₃</text>
+  <text x="614" y="213" fill="#94a3b8" font-size="10">ε₄</text>
+  <text x="614" y="269" fill="#94a3b8" font-size="10">ε₅</text>
+
+  <!-- Label -->
+  <text x="350" y="14" fill="#7a7570" font-size="10" font-style="italic">Reflective model: the latent construct causes responses to all items</text>
+  <text x="350" y="300" fill="#7a7570" font-size="10" font-style="italic">Required: CFA · Loadings ≥ 0.60 · α ≥ 0.70 · AVE ≥ 0.50 · CR ≥ 0.70</text>
+</svg>
+</div>
+
+<h3>Six latent constructs — fully specified</h3>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Latent 1 — Self-regulated learning (SRL) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Conceptual definition:</strong> The metacognitive, motivational, and behavioural processes by which learners proactively plan, monitor, and regulate their own learning activities (Zimmerman 2002; Pintrich 2000).</p>
+  <p><strong>Theory:</strong> Bandura's self-efficacy theory; Zimmerman's self-regulation model (1989, 2002).</p>
+  <p><strong>Instrument:</strong> Motivated Strategies for Learning Questionnaire (MSLQ) — Pintrich et al. (1991). 81 items, 9-subscale. SRL subscale = 33 items covering cognitive, metacognitive, and resource management strategies. 7-point Likert.</p>
+  <p><strong>Dimensions (sub-factors within the latent):</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Sub-factor</th><th>Example item</th><th>Items</th></tr>
+    <tr><td>Cognitive strategies</td><td>"When I study for this class, I go over my notes and make an outline."</td><td>13 items</td></tr>
+    <tr><td>Metacognitive self-regulation</td><td>"I ask myself questions to make sure I understand the material."</td><td>12 items</td></tr>
+    <tr><td>Resource management</td><td>"I make good use of my study time for this class."</td><td>8 items</td></tr>
+  </table></div>
+  <p><strong>CFA requirements before use:</strong> Confirm 3-factor structure, all loadings ≥ 0.60, α ≥ 0.70 per subscale, AVE ≥ 0.50, discriminant validity across factors.</p>
+  <p><strong>In your framework:</strong> SRL is the DV. It is predicted by AI scaffolding autonomy (IV) through metacognitive awareness (mediator). Learning style moderates the IV→mediator path.</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Latent 2 — AI anxiety (technophobia sub-type) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Conceptual definition:</strong> A negative affective response — characterised by apprehension, avoidance, and perceived lack of control — specifically triggered by interaction with artificial intelligence systems (adapted from Beckers &amp; Schmidt 2001; Wang &amp; Shen 2023).</p>
+  <p><strong>Why it's latent:</strong> Anxiety is an internal affective state — invisible, inferred from self-report indicators and behavioural proxies (avoidance, hesitation latency in logs).</p>
+  <p><strong>Instrument:</strong> AI Anxiety Scale (AIAS) — Wang &amp; Shen (2023). 10 items, 5-point Likert. Two factors: cognitive anxiety (6 items) and somatic/avoidance anxiety (4 items).</p>
+  <div class="tbl"><table>
+    <tr><th>Item</th><th>Factor</th></tr>
+    <tr><td>"I feel nervous when I have to interact with an AI system."</td><td>Cognitive anxiety</td></tr>
+    <tr><td>"I worry that AI will make decisions I don't understand."</td><td>Cognitive anxiety</td></tr>
+    <tr><td>"I avoid using AI tools whenever I can."</td><td>Avoidance</td></tr>
+    <tr><td>"My heart rate increases when I think about AI making decisions about my learning."</td><td>Somatic</td></tr>
+  </table></div>
+  <p><strong>In your framework:</strong> AI anxiety is a <strong>moderator</strong> (latent) — it moderates the effect of AI tutor exposure on engagement. High-anxiety students benefit less from AI interaction. It can also be a DV — testing whether AI exposure reduces anxiety over time.</p>
+  <p><strong>Important:</strong> If using as a latent moderator in SEM, use product indicators or PROCESS macro for latent interaction terms.</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Latent 3 — Perceived AI transparency <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Conceptual definition:</strong> The extent to which a user perceives that an AI system makes its reasoning, decision processes, and knowledge basis understandable and accessible (adapted from Taddeo &amp; Floridi 2018; Langer et al. 2021).</p>
+  <p><strong>Dimensions:</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Dimension</th><th>Meaning</th><th>Example item</th></tr>
+    <tr><td>Reasoning transparency</td><td>Can I see WHY the AI made this suggestion?</td><td>"This AI explains its recommendations clearly."</td></tr>
+    <tr><td>Data transparency</td><td>Do I know WHAT information the AI used?</td><td>"I understand what the AI knows about my learning."</td></tr>
+    <tr><td>Outcome transparency</td><td>Can I predict WHAT the AI will do next?</td><td>"I can anticipate how this AI will respond to my answers."</td></tr>
+  </table></div>
+  <p><strong>In your framework:</strong> Transparency (IV or antecedent) → Trust (mediator/DV). Also: transparency moderates the AI autonomy → student anxiety relationship — high-transparency AI reduces anxiety even at high autonomy levels.</p>
+  <p><strong>Note:</strong> No widely validated scale exists yet for AI transparency in education — this is a gap. You may need to develop items using a Delphi process or adapt from HCI literature (Langer et al. 2021 — 12-item scale, initially validated for workplace AI).</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Latent 4 — Academic integrity identity (AII) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Conceptual definition:</strong> The degree to which a student's core academic self-concept is anchored in values of intellectual honesty, original thinking, and rule adherence in academic work (Brunell et al. 2014).</p>
+  <p><strong>Why it's latent:</strong> Identity is not behaviour — it is a stable internal self-schema that influences but does not equal behaviour. A student can have high AII but still cheat under situational pressure (Bandura's moral disengagement).</p>
+  <p><strong>Instrument:</strong> Academic Integrity Identity Scale (AIIS) — Brunell et al. (2014). 12 items. 5-point Likert. Unidimensional in original validation; review studies suggest 2 factors (proactive integrity vs. avoidance of dishonesty).</p>
+  <p><strong>In your framework:</strong> AII is the <strong>mediator</strong> between peer GenAI norms (IV) and academic misconduct (DV). Peer norms erode AII → AII reduction enables misconduct. Discipline moderates this: law students' AII is more resistant to peer norms because of professional identity formation.</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Latent 5 — Intrinsic motivation (IM) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Conceptual definition:</strong> The tendency to engage in activities for their inherent interest and enjoyment rather than for external reward or pressure (Deci &amp; Ryan 1985; Ryan &amp; Deci 2000).</p>
+  <p><strong>SDT's three needs (sub-latents):</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Need</th><th>Definition</th><th>How AI can support or undermine</th></tr>
+    <tr><td>Autonomy</td><td>Sense of volition and choice in one's actions</td><td>AI that gives learners choices in difficulty/topic supports autonomy; AI that fully controls path undermines it</td></tr>
+    <tr><td>Competence</td><td>Feeling of effectiveness and mastery</td><td>AI feedback calibrated to ZPD promotes competence; too hard or too easy undermines it</td></tr>
+    <tr><td>Relatedness</td><td>Sense of connection to others (teacher, peers)</td><td>AI replacing human interaction may reduce relatedness; AI as supplement may preserve it</td></tr>
+  </table></div>
+  <p><strong>Instrument:</strong> Intrinsic Motivation Inventory (IMI) — Ryan et al. (1991). Domain-specific subscales: Interest/Enjoyment (7 items), Perceived Competence (6 items), Pressure/Tension (5 items, reverse coded). 7-point Likert.</p>
+  <p><strong>In your framework:</strong> IM is the DV in one hypothesis; a mediator in another (AI → IM → SRL). SDT needs satisfaction is the mediator between AI design features and IM.</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Latent 6 — Teacher professional identity (qualitative construct) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Conceptual definition:</strong> The dynamic, narrative self-understanding of teachers regarding their roles, values, and professional relationships — particularly their beliefs about their irreplaceable contribution relative to technology (Day et al. 2006; Beauchamp &amp; Thomas 2009).</p>
+  <p><strong>Why it's different:</strong> This is a qualitative latent construct — it cannot be reduced to a Likert scale without violating its nature. It is complex, narrative, relational, and contextually situated.</p>
+  <p><strong>How it is "measured" (accessed) in qualitative research:</strong></p>
+  <ul style="font-size:13.5px;color:var(--ink2);padding-left:1.25rem;line-height:1.9;margin-bottom:0.75rem">
+    <li>Career narrative questions in interviews ("Tell me about when you first felt like a real teacher")</li>
+    <li>Metaphor elicitation ("If your relationship with AI were a partnership, what kind would it be?")</li>
+    <li>Observation of how the teacher positions themselves relative to the AI agent in the classroom</li>
+    <li>Analysis of language — pronoun use, agency language, "it" vs "the AI" vs "my assistant"</li>
+  </ul>
+  <p><strong>In your framework:</strong> Teacher professional identity is the central sensitising concept in the qualitative trust framework. It is the context within which trust is formed or resisted. In a mixed-methods design, it could also be measured via the Professional Identity Scale (Mercer 2011) as a quantitative proxy.</p>
+</div></div>
+
+<h3>Reflective vs Formative — the distinction that matters for analysis</h3>
+<div class="g2">
+  <div class="card" style="border-top:3px solid var(--lat)">
+    <h4 style="color:var(--lat)">Reflective model</h4>
+    <p style="font-size:13.5px">The latent construct <strong>causes</strong> the responses to indicators. Indicators are interchangeable — remove one and the construct persists. Indicators should correlate with each other (they share the latent cause).</p>
+    <p style="font-size:13.5px"><strong>Examples:</strong> Trust, motivation, anxiety, self-efficacy, identity</p>
+    <p style="font-size:13.5px"><strong>Test:</strong> CFA (covariance-based SEM / AMOS / lavaan). Check Cronbach's α, AVE, composite reliability.</p>
+    <p style="font-size:13px;color:var(--ink3)">Analogy: A person's height causes all tape-measure readings. Remove one reading — the person is still the same height.</p>
+  </div>
+  <div class="card" style="border-top:3px solid var(--conf)">
+    <h4 style="color:var(--conf)">Formative model</h4>
+    <p style="font-size:13.5px">The indicators <strong>constitute</strong> the construct. Each indicator is a unique dimension. Removing one changes what the construct means. Indicators need not correlate.</p>
+    <p style="font-size:13.5px"><strong>Examples:</strong> AI readiness (hardware + training + policy + culture), socioeconomic status (income + education + occupation)</p>
+    <p style="font-size:13.5px"><strong>Test:</strong> PLS-SEM (Partial Least Squares), variance inflation factor (VIF &lt; 5 per indicator).</p>
+    <p style="font-size:13px;color:var(--ink3)">Analogy: A person's health is constituted by sleep + diet + exercise + mental wellbeing. Remove sleep — the construct "health" changes.</p>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 5 — RQ → HYPOTHESIS MAPPING
+════════════════════════════════════════════════ -->
+<div id="s5" class="section">
+<h2>Mapping RQ → variables → hypothesis</h2>
+<p class="lead">Every RQ implies a variable structure, which implies a hypothesis type, which implies an analysis. This section shows the complete chain with 20+ examples across contexts.</p>
+
+<h3>The mapping chain — three steps</h3>
+<div class="diagram-box">
+<svg viewBox="0 0 700 80" style="width:100%;min-width:440px;height:80px">
+  <defs><marker id="ac" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#3d3a35"/></marker></defs>
+  <rect x="5"   y="20" width="160" height="44" rx="6" fill="#eef4fc" stroke="#1a56a0" stroke-width="1.5"/>
+  <text x="85"  y="40" text-anchor="middle" fill="#1a56a0" font-size="12" font-weight="700">Research Question</text>
+  <text x="85"  y="56" text-anchor="middle" fill="#7a7570" font-size="10">Type determines structure</text>
+
+  <rect x="200" y="20" width="160" height="44" rx="6" fill="#f9f0ff" stroke="#7c2d9e" stroke-width="1.5"/>
+  <text x="280" y="40" text-anchor="middle" fill="#7c2d9e" font-size="12" font-weight="700">Variable structure</text>
+  <text x="280" y="56" text-anchor="middle" fill="#7a7570" font-size="10">IV, DV, moderator, mediator</text>
+
+  <rect x="395" y="20" width="160" height="44" rx="6" fill="#fff5ee" stroke="#b84c12" stroke-width="1.5"/>
+  <text x="475" y="40" text-anchor="middle" fill="#b84c12" font-size="12" font-weight="700">Hypothesis type</text>
+  <text x="475" y="56" text-anchor="middle" fill="#7a7570" font-size="10">H₀/H₁, proposition, none</text>
+
+  <rect x="590" y="20" width="105" height="44" rx="6" fill="#edfaf3" stroke="#1a7a45" stroke-width="1.5"/>
+  <text x="642" y="40" text-anchor="middle" fill="#1a7a45" font-size="12" font-weight="700">Analysis</text>
+  <text x="642" y="56" text-anchor="middle" fill="#7a7570" font-size="10">t-test, SEM, etc.</text>
+
+  <line x1="165" y1="42" x2="198" y2="42" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="360" y1="42" x2="393" y2="42" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ac)"/>
+  <line x1="555" y1="42" x2="588" y2="42" stroke="#3d3a35" stroke-width="1.5" marker-end="url(#ac)"/>
+</svg>
+</div>
+
+<h3>20 RQ → variable → hypothesis mappings</h3>
+<div class="tbl"><table>
+<tr><th>#</th><th>Research Question</th><th>IV</th><th>DV</th><th>Other variables</th><th>Hypothesis type</th><th>Analysis</th></tr>
+<tr><td>1</td><td>Does AI adaptive quizzing improve Grade 10 maths scores compared to standard quizzing?</td><td class="td-iv">Quiz type (2 groups)</td><td class="td-dv">Post-test score (0–100)</td><td class="td-cov">Pre-test [covariate]</td><td>H₀/H₁ — directional</td><td>ANCOVA</td></tr>
+<tr><td>2</td><td>What is the relationship between GenAI use frequency and academic misconduct?</td><td class="td-iv">GenAI sessions/week</td><td class="td-dv">AMIC misconduct score</td><td class="td-cov">Year of study [covariate]</td><td>H₀/H₁ — directional positive</td><td>Pearson r / regression</td></tr>
+<tr><td>3</td><td>Does academic integrity identity mediate the GenAI → misconduct relationship?</td><td class="td-iv">GenAI frequency</td><td class="td-dv">Misconduct score</td><td class="td-med">AII [latent mediator]</td><td>Mediation hypothesis (H: indirect effect ≠ 0)</td><td>PROCESS Model 4; bootstrap</td></tr>
+<tr><td>4</td><td>Does discipline moderate the GenAI → misconduct relationship?</td><td class="td-iv">GenAI frequency</td><td class="td-dv">Misconduct score</td><td class="td-mod">Discipline (3 groups)</td><td>Moderation H: interaction term significant</td><td>Moderated regression; PROCESS Model 1</td></tr>
+<tr><td>5</td><td>To what extent does AI autonomy level predict SRL scores?</td><td class="td-iv">AI autonomy (3 groups)</td><td class="td-dv">MSLQ SRL score [latent]</td><td class="td-cov">Pre-test, age</td><td>H₀/H₁ — directional</td><td>One-way ANCOVA or regression</td></tr>
+<tr><td>6</td><td>Does metacognitive awareness mediate AI autonomy → SRL?</td><td class="td-iv">AI autonomy (3 groups)</td><td class="td-dv">MSLQ score [latent]</td><td class="td-med">MAI [latent mediator]</td><td>Mediation H: a×b path ≠ 0</td><td>SEM (AMOS/lavaan); PROCESS</td></tr>
+<tr><td>7</td><td>Does learning style moderate the AI → metacognition path?</td><td class="td-iv">AI autonomy</td><td class="td-dv">MAI score [latent]</td><td class="td-mod">VARK learning style</td><td>Moderated mediation H (PROCESS Model 14)</td><td>Moderated mediation; SEM with interaction</td></tr>
+<tr><td>8</td><td>Is there a difference in AI trust between male and female students?</td><td class="td-iv">Gender (2 groups)</td><td class="td-dv">AI trust score [latent]</td><td>—</td><td>H₀/H₁ — non-directional (no theory for direction)</td><td>Independent samples t-test</td></tr>
+<tr><td>9</td><td>Does prior tech experience predict AI adoption intention?</td><td class="td-iv">TPACK-S score (continuous)</td><td class="td-dv">TAM adoption intention [latent]</td><td class="td-cov">Age, school type</td><td>H₁: significant positive regression coefficient</td><td>Hierarchical regression</td></tr>
+<tr><td>10</td><td>Does perceived AI transparency predict trust in AI tutors?</td><td class="td-iv">Transparency (Langer scale) [latent]</td><td class="td-dv">AI trust [latent]</td><td class="td-cov">Prior AI experience</td><td>H₁: path coefficient significant in SEM</td><td>SEM (full latent model)</td></tr>
+<tr><td>11</td><td>Do SRL gains differ across three AI autonomy conditions at Week 8 and Week 16?</td><td class="td-iv">AI autonomy (3 groups)</td><td class="td-dv">MSLQ score (repeated)</td><td>Time [within-subjects factor]</td><td>H: significant Time × Group interaction</td><td>Mixed ANOVA (split-plot)</td></tr>
+<tr><td>12</td><td>Does AI anxiety moderate the effect of AI exposure on engagement?</td><td class="td-iv">AI exposure (weeks)</td><td class="td-dv">AES engagement score</td><td class="td-mod">AI Anxiety Scale [latent]</td><td>H: interaction term (exposure × anxiety) significant</td><td>Moderated regression; PROCESS Model 1</td></tr>
+<tr><td>13</td><td>What predicts teacher intention to adopt agentic AI? (multi-predictor)</td><td class="td-iv">PU, PEOU, trust, training quality</td><td class="td-dv">Adoption intention [latent]</td><td class="td-cov">Age, experience</td><td>H: significant unique variance for each IV</td><td>Hierarchical regression; path analysis</td></tr>
+<tr><td>14</td><td>How do teachers construct trust in autonomous AI? (qualitative)</td><td colspan="2">No IV/DV — constructs emerge</td><td class="td-lat">Latent: trust, identity, context</td><td>Proposition (not H)</td><td>Grounded theory; thematic analysis</td></tr>
+<tr><td>15</td><td>What is the lived experience of anxiety about AI assessment in students? (phenomenology)</td><td colspan="2">No IV/DV — experiential</td><td class="td-lat">Latent: anxiety, identity, fairness</td><td>None — no prior claim</td><td>Interpretative phenomenological analysis (IPA)</td></tr>
+<tr><td>16</td><td>Is there a latent profile of students who benefit most from AI tutoring? (person-centred)</td><td class="td-iv">AI exposure, prior ability, SES</td><td class="td-dv">Learning gain</td><td>Latent class [emergent grouping]</td><td>Not H₀/H₁ — exploratory cluster</td><td>Latent profile analysis (LPA); K-means</td></tr>
+<tr><td>17</td><td>Does SES moderate the AI → learning outcome relationship? (equity)</td><td class="td-iv">AI vs control (2 groups)</td><td class="td-dv">Post-test score</td><td class="td-mod">SES (continuous or 3-group)</td><td>H: SES × group interaction significant</td><td>Factorial ANOVA; PROCESS Model 1</td></tr>
+<tr><td>18</td><td>Does AI feedback quality predict self-efficacy, which predicts SRL? (2-mediator chain)</td><td class="td-iv">Feedback quality rating</td><td class="td-dv">MSLQ score</td><td class="td-med">Self-efficacy → SRL [serial mediation]</td><td>H: serial indirect effect ≠ 0</td><td>PROCESS Model 6 (serial mediation)</td></tr>
+<tr><td>19</td><td>Does the effect of AI on outcomes change over 3 academic years? (longitudinal)</td><td class="td-iv">AI use (time-varying)</td><td class="td-dv">GPA each year</td><td>Time [3 waves]</td><td>H: significant AI × Time slope interaction</td><td>Multilevel modelling (MLM); growth curve</td></tr>
+<tr><td>20</td><td>What factors at school level predict AI integration success? (nested data)</td><td class="td-iv">Training quality, leadership, policy</td><td class="td-dv">Integration success index</td><td>Students nested in schools</td><td>H: school-level IVs explain between-school variance</td><td>Hierarchical linear modelling (HLM)</td></tr>
+</table></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 6 — OPERATIONALIZATION
+════════════════════════════════════════════════ -->
+<div id="s6" class="section">
+<h2>Operationalization — from concept to measurement</h2>
+<p class="lead">Operationalization is the process of defining exactly HOW a concept will be measured in your study. It bridges the conceptual definition (what you mean) and the operational definition (how you will measure it). Every variable in your framework needs both.</p>
+
+<div class="pull">"An operational definition specifies how a concept will be measured in this study — what the researcher will do and observe to represent the concept." — Leedy &amp; Ormrod (2019, p.64)</div>
+
+<h3>The two-definition rule — every variable needs both</h3>
+<div class="g2">
+  <div class="card" style="border-top:3px solid var(--iv)">
+    <h4>Conceptual definition</h4>
+    <p style="font-size:13.5px">The theoretical, literature-grounded meaning of the construct. Explains what you <em>mean</em> by the term — based on a named theory or theorist.</p>
+    <p style="font-size:13px"><strong>Example:</strong> Self-regulated learning = "the metacognitive, motivational, and behavioural processes by which learners proactively plan, monitor, and regulate their own learning" (Zimmerman 2002, p.65).</p>
+  </div>
+  <div class="card" style="border-top:3px solid var(--dv)">
+    <h4>Operational definition</h4>
+    <p style="font-size:13.5px">The precise specification of how the concept will be measured in THIS study. Names the instrument, scale, number of items, response format, and scoring method.</p>
+    <p style="font-size:13px"><strong>Example:</strong> SRL is operationalised using the self-regulation subscale of the MSLQ (Pintrich et al. 1991) — 33 items on a 7-point Likert scale. Score = mean of all 33 items. Higher scores indicate stronger self-regulation.</p>
+  </div>
+</div>
+
+<h3>15 variables — fully operationalised</h3>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">1. AI scaffolding autonomy level (IV — manipulated, categorical) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--iv-bg)"><span class="chip" style="background:var(--iv);color:#fff">IV</span><span style="color:var(--iv);font-size:13px">AI scaffolding autonomy level</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>The degree to which the AI agent independently determines learning content, pacing, hint frequency, and feedback without learner input (adapted Kaplan &amp; Haenlein 2019)</div></div>
+      <div class="op-row"><div class="op-label">Operational def.</div><div>Three experimental conditions: (1) <em>Low autonomy</em> — learner controls all pacing and hint requests; (2) <em>Medium</em> — AI adapts difficulty but learner controls pacing; (3) <em>High</em> — AI controls all pacing, content, and hint delivery. Assigned via random allocation.</div></div>
+      <div class="op-row"><div class="op-label">Measurement</div><div>Categorical (nominal), 3 levels — not a scale. Group membership = manipulation check confirmed via fidelity audit of session logs.</div></div>
+      <div class="op-row"><div class="op-label">Analysis role</div><div>Grouping factor in ANOVA / ANCOVA; dummy-coded in regression (ref = Low autonomy)</div></div>
+      <div class="op-row"><div class="op-label">Manipulation check</div><div>Participants rate: "To what extent did you feel the AI was controlling your learning path?" (1–7). Group means should differ significantly (confirm manipulation worked).</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">2. Learning outcomes / post-test score (DV — observed, continuous) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--dv-bg)"><span class="chip" style="background:var(--dv);color:#fff">DV</span><span style="color:var(--dv);font-size:13px">Mathematics learning outcomes</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>The extent of knowledge and skill acquisition in the domain of study as a result of the instructional intervention (Bloom 1956; Anderson &amp; Krathwohl 2001)</div></div>
+      <div class="op-row"><div class="op-label">Operational def.</div><div>Score on a 30-item mathematics achievement test (CBSE Grade 10 format), administered at Week 0 (pre-test) and Week 12 (post-test). Items cover Algebra, Geometry, Statistics. Items reviewed by 3 subject experts for content validity.</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>0–30 (one mark per item). Total converted to percentage (0–100). Higher = better performance.</div></div>
+      <div class="op-row"><div class="op-label">Reliability</div><div>KR-20 ≥ 0.75 (for dichotomous items); pilot with 30 students before main study.</div></div>
+      <div class="op-row"><div class="op-label">Pre-test use</div><div>Pre-test score entered as covariate in ANCOVA to control for baseline differences across groups.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">3. Self-regulated learning (DV — latent, multi-item scale) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--lat-bg)"><span class="chip" style="background:var(--lat);color:#fff">LATENT DV</span><span style="color:var(--lat);font-size:13px">Self-regulated learning (SRL)</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>The metacognitive, motivational, and behavioural processes by which learners plan, monitor, and regulate their own learning (Zimmerman 2002; Pintrich 2000)</div></div>
+      <div class="op-row"><div class="op-label">Instrument</div><div>MSLQ — Motivated Strategies for Learning Questionnaire (Pintrich et al. 1991). Self-regulation subscale: 33 items. 7-point Likert (1 = not at all true of me; 7 = very true of me).</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>Mean of 33 items. Range 1–7. Higher = stronger self-regulation. 9 reverse-scored items recoded before averaging. Three sub-scores also computed (cognitive, metacognitive, resource).</div></div>
+      <div class="op-row"><div class="op-label">CFA required</div><div>Before using in analysis: confirm 3-factor structure (CFA in R/AMOS). Required: all loadings ≥ 0.60, CFI ≥ 0.95, RMSEA ≤ 0.08, SRMR ≤ 0.08, Cronbach's α ≥ 0.70 per subscale, AVE ≥ 0.50.</div></div>
+      <div class="op-row"><div class="op-label">Measurement occasions</div><div>Week 0 (baseline), Week 8 (midpoint), Week 16 (follow-up). Enables growth curve analysis.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">4. Trust in AI tutor (latent mediator or DV) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--lat-bg)"><span class="chip" style="background:var(--lat);color:#fff">LATENT</span><span style="color:var(--lat);font-size:13px">Trust in AI tutor</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>Willingness to be vulnerable to AI agent actions, based on positive expectations of AI competence, benevolence, and integrity (adapted Mayer, Davis &amp; Schoorman 1995 for AI context)</div></div>
+      <div class="op-row"><div class="op-label">Dimensions</div><div>Three sub-factors: (1) Competence trust — belief AI is accurate/capable; (2) Benevolence trust — belief AI acts in learner's interest; (3) Integrity trust — belief AI is honest/transparent</div></div>
+      <div class="op-row"><div class="op-label">Instrument</div><div>Adapted McKnight Trust Scale (McKnight et al. 2002) — 15 items, 5 per dimension. 7-point Likert. Adapted for AI tutor context (replace "website" with "AI tutor"). Item adaptation reviewed by 2 AI education experts.</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>Sub-scores: mean of 5 items per dimension. Total trust: mean of all 15. Range 1–7. Higher = greater trust.</div></div>
+      <div class="op-row"><div class="op-label">CFA</div><div>Confirm 3-factor structure. All loadings ≥ 0.60. Inter-factor correlations ≤ 0.85 (discriminant validity). If discriminant validity fails → collapse to single trust factor.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">5. Intrinsic motivation (latent DV — IMI) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--lat-bg)"><span class="chip" style="background:var(--lat);color:#fff">LATENT DV</span><span style="color:var(--lat);font-size:13px">Intrinsic motivation</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>Engagement in learning activities for their inherent interest, curiosity, and enjoyment, independent of external reward (Deci &amp; Ryan 1985; Ryan &amp; Deci 2000)</div></div>
+      <div class="op-row"><div class="op-label">Instrument</div><div>Intrinsic Motivation Inventory (IMI) — Ryan et al. (1991). Interest/Enjoyment subscale: 7 items. 7-point Likert. Domain-specific: "While working with the AI tutor, I found the activities…"</div></div>
+      <div class="op-row"><div class="op-label">Example items</div><div>"Working with the AI tutor was fun." "I found the AI tutor activities interesting." "I would describe the AI tutor as enjoyable." (1 = not at all true; 7 = very true)</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>Mean of 7 items (2 reverse-coded). Range 1–7. Higher = greater intrinsic motivation.</div></div>
+      <div class="op-row"><div class="op-label">Distinction</div><div>Use only the Interest/Enjoyment subscale as the IM measure. Perceived Competence subscale = separate DV (self-efficacy proxy). Pressure/Tension = separate DV (anxiety proxy).</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">6. AI anxiety (latent moderator) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--mod-bg)"><span class="chip" style="background:var(--mod);color:#fff">LATENT MOD</span><span style="color:var(--mod);font-size:13px">AI anxiety</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>A negative affective response — apprehension, avoidance, and perceived loss of control — specifically triggered by interaction with AI systems (adapted Wang &amp; Shen 2023)</div></div>
+      <div class="op-row"><div class="op-label">Instrument</div><div>AI Anxiety Scale (AIAS) — Wang &amp; Shen (2023). 10 items. 5-point Likert (1 = strongly disagree; 5 = strongly agree). Two factors: cognitive anxiety (6) + somatic/avoidance (4).</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>Total: mean of 10 items. Range 1–5. Higher = greater anxiety. For moderation analysis: standardise before computing interaction term (reduces multicollinearity).</div></div>
+      <div class="op-row"><div class="op-label">Timing</div><div>Measured at baseline (Week 0) before AI exposure. Used as stable trait moderator.</div></div>
+      <div class="op-row"><div class="op-label">Analysis</div><div>Standardised AI anxiety × AI exposure interaction term in moderated regression (PROCESS Model 1). Graph interaction at ±1 SD to interpret pattern.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">7. Prior technology experience (IV or covariate — continuous) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--cov-bg)"><span class="chip" style="background:var(--cov);color:#fff">IV / COV</span><span style="color:var(--cov);font-size:13px">Prior technology experience</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>The breadth and depth of prior experience with digital technologies in educational contexts, including devices, software, and online learning platforms (adapted Schmidt 2009 TPACK framework)</div></div>
+      <div class="op-row"><div class="op-label">Instrument</div><div>TPACK-Student Scale (Schmidt et al. 2009) — Technology Knowledge subscale. 7 items. 5-point Likert. "I know how to use technology for learning." Adapted to student context.</div></div>
+      <div class="op-row"><div class="op-label">Alternative</div><div>If TPACK is too broad: custom 5-item AI-specific experience scale — "Have you used any AI-powered learning tool before?" (Yes/No + follow-up items on frequency and type). Mixed format.</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>Total score: mean of 7 items. Range 1–5. Higher = greater prior tech experience. Treat as continuous predictor in regression.</div></div>
+      <div class="op-row"><div class="op-label">As covariate</div><div>Enter in Step 1 of hierarchical regression to partial out its effect before testing the main IV in Step 2.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">8. GenAI use frequency (IV — continuous, log-based) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--iv-bg)"><span class="chip" style="background:var(--iv);color:#fff">IV</span><span style="color:var(--iv);font-size:13px">GenAI use frequency</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>The frequency of intentional interaction with generative AI tools (ChatGPT, Gemini, Claude, Copilot, etc.) for academic work purposes during the reference period</div></div>
+      <div class="op-row"><div class="op-label">Self-report measure</div><div>5-item frequency questionnaire: "How many times per week do you use GenAI tools for academic writing?" Response: 0 / 1–2 / 3–5 / 6–10 / 11+ sessions per week. Coded 0–4 for ordinal regression, or midpoint-recoded (0, 1.5, 4, 8, 13) for continuous.</div></div>
+      <div class="op-row"><div class="op-label">Objective measure</div><div>Where available: API logs or browser extension data (with ethical approval and consent). Count of unique AI sessions per week over 8 weeks. Log-transform if positively skewed (ln[x+1]).</div></div>
+      <div class="op-row"><div class="op-label">Triangulation</div><div>Compare self-report and log data for a 10% subsample. If correlation &lt; 0.60, self-report reliability is suspect — discuss as limitation.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">9. Academic misconduct (DV — self-report, latent) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--dv-bg)"><span class="chip" style="background:var(--dv);color:#fff">DV</span><span style="color:var(--dv);font-size:13px">Academic misconduct</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>Any behaviour that violates institutional academic integrity policies during assessed work, including undisclosed AI use, plagiarism, collusion, and fabrication (adapted McCabe &amp; Treviño 1997)</div></div>
+      <div class="op-row"><div class="op-label">Instrument</div><div>Academic Misconduct Inventory — GenAI version (AMIC-AI, Marsden 2022, adapted). 12 items. 5-point frequency scale (Never / Once / 2–3 times / 4–5 times / 6+ times). Items cover: submitting AI-written text as own work; using AI to rewrite work without disclosure; using AI during prohibited assessments.</div></div>
+      <div class="op-row"><div class="op-label">Scoring</div><div>Total frequency score: sum of all 12 items (0–48). Higher = more frequent misconduct. Log-transform if highly skewed (expected floor effect — most students report low misconduct).</div></div>
+      <div class="op-row"><div class="op-label">Social desirability bias</div><div>Use Marlowe-Crowne Social Desirability Scale (short form, 10 items) as covariate. Administer via anonymous survey to reduce response bias.</div></div>
+      <div class="op-row"><div class="op-label">Ethics note</div><div>Assure participants data is anonymous and will not be shared with institution. Use opt-out rather than opt-in. Consider third-party survey administration.</div></div>
+    </div>
+  </div>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">10. Engagement with AI tutor (DV — multi-source) <span class="ic">+</span></button>
+<div class="acc-body">
+  <div class="op-box">
+    <div class="op-head" style="background:var(--dv-bg)"><span class="chip" style="background:var(--dv);color:#fff">DV</span><span style="color:var(--dv);font-size:13px">Engagement with AI tutor</span></div>
+    <div class="op-body">
+      <div class="op-row"><div class="op-label">Conceptual def.</div><div>Multidimensional involvement with the AI tutoring system, comprising behavioural engagement (time-on-task, interactions), cognitive engagement (depth of processing), and emotional engagement (interest, enjoyment) (Appleton et al. 2006; Fredricks et al. 2004)</div></div>
+      <div class="op-row"><div class="op-label">Behavioural (log data)</div><div>Session duration (minutes), number of AI interactions initiated, help request rate, voluntary return rate (sessions without teacher mandate). Extracted from platform logs weekly.</div></div>
+      <div class="op-row"><div class="op-label">Cognitive (self-report)</div><div>MSLQ cognitive strategies subscale (5 items): "When studying with the AI, I try to connect it to what I already know." 7-point Likert.</div></div>
+      <div class="op-row"><div class="op-label">Emotional (self-report)</div><div>IMI Interest/Enjoyment subscale (7 items): "I found the AI tutor activities interesting." 7-point Likert.</div></div>
+      <div class="op-row"><div class="op-label">Composite score</div><div>Standardise all three sources (z-scores), then average for composite engagement. Or: run CFA to confirm whether all three load on a single engagement factor before aggregating.</div></div>
+    </div>
+  </div>
+</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 7 — FULL WORKED EXAMPLES
+════════════════════════════════════════════════ -->
+<div id="s7" class="section">
+<h2>Full worked examples — framework to operationalization</h2>
+<p class="lead">Three complete examples, each showing the full chain: gap → theoretical framework → conceptual framework diagram → RQ → hypothesis → variables → operationalization table → analysis plan.</p>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Full example 1: AI adaptive quiz → engagement → learning outcomes (mediation, EdTech product) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Gap:</strong> AI adaptive quizzing is commercially deployed, but the mechanism through which it affects learning (if it does) is unknown. Does it work because it increases engagement, or through another path?</p>
+  <p><strong>Theoretical framework:</strong> TAM (Davis 1989) — perceived usefulness → intention → behaviour; ZPD (Vygotsky 1978) — adaptive difficulty → mastery experiences → motivation.</p>
+  <p><strong>Conceptual framework claim:</strong> AI adaptive quizzing (IV) improves learning outcomes (DV) because it increases student engagement (mediator, latent). This relationship is stronger for students with lower prior ability (moderator), who benefit most from adaptive difficulty.</p>
+  <p><strong>RQs and hypotheses:</strong></p>
+  <div class="tbl"><table>
+    <tr><th>RQ</th><th>H₀</th><th>H₁</th><th>Analysis</th></tr>
+    <tr><td>Does AI adaptive quizzing improve learning outcomes vs standard quizzing?</td><td>No significant difference in post-test scores between conditions.</td><td>AI adaptive group will score significantly higher (d ≥ 0.30, α = 0.05).</td><td>ANCOVA (pre-test covariate)</td></tr>
+    <tr><td>Does engagement mediate the quiz type → outcomes relationship?</td><td>Indirect effect (a×b) = 0.</td><td>Indirect effect (a×b) significant; 95% bootstrap CI excludes zero.</td><td>PROCESS Model 4</td></tr>
+    <tr><td>Does prior ability moderate the AI → outcomes relationship?</td><td>No significant quiz × prior ability interaction.</td><td>Prior ability significantly moderates: low-ability students in AI condition show greater gains.</td><td>PROCESS Model 1; ANCOVA with interaction</td></tr>
+  </table></div>
+  <p><strong>Full variable operationalization:</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Variable</th><th>Type</th><th>Conceptual definition</th><th>Instrument / measurement</th><th>Scoring</th></tr>
+    <tr><td>Quiz type</td><td class="td-iv">IV</td><td>AI adaptive vs standard revision worksheet</td><td>Random assignment; fidelity monitored via platform logs</td><td>Nominal: 0 = standard, 1 = AI adaptive</td></tr>
+    <tr><td>Engagement (composite)</td><td class="td-med">Mediator (latent)</td><td>Behavioural, cognitive, and emotional involvement with the learning activity (Fredricks et al. 2004)</td><td>Log: session duration + interactions; MSLQ cognitive subscale (5 items, 7-point); IMI enjoyment (7 items, 7-point)</td><td>Standardise each source, average. CFA to confirm single factor (CFI ≥ 0.95).</td></tr>
+    <tr><td>Post-test score</td><td class="td-dv">DV</td><td>Mathematics knowledge acquisition (Anderson &amp; Krathwohl 2001)</td><td>30-item CBSE-format achievement test. Expert-validated. Week 0 and Week 12.</td><td>Percentage (0–100). Pre-test = covariate.</td></tr>
+    <tr><td>Prior maths ability</td><td class="td-mod">Moderator</td><td>Baseline subject-specific knowledge (prior to intervention)</td><td>Week 0 pre-test score (same 30-item test)</td><td>Continuous (0–100). Standardised before interaction term. Split at median for graphs.</td></tr>
+    <tr><td>School type</td><td class="td-ctrl">Control (design)</td><td>Private unaided vs government aided school type as proxy for resource environment</td><td>Restricted by design to private unaided only; no variation in this variable.</td><td>Constant — controlled by inclusion criteria.</td></tr>
+    <tr><td>Teacher experience</td><td class="td-conf">Potential confound</td><td>Years of teaching experience as proxy for instructional quality</td><td>Teacher demographic form. If groups differ significantly at baseline, enter as covariate.</td><td>Continuous (years). Compare across conditions at baseline.</td></tr>
+  </table></div>
+  <p><strong>Analysis plan:</strong> (1) Check baseline equivalence across groups. (2) ANCOVA for main effect (H1a). (3) PROCESS Model 4 for mediation (H1b) with 5,000 bootstrap samples. (4) PROCESS Model 1 for moderation (H1c), plot interaction at ±1 SD. (5) Report effect sizes (Cohen's d, R²) and 95% CIs throughout.</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Full example 2: Peer GenAI norms → academic integrity identity → misconduct (moderated mediation) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Gap:</strong> The link between GenAI availability and academic dishonesty is debated but unmeasured. The mechanism — whether it operates through eroding integrity identity — and whether this is moderated by discipline, is unknown.</p>
+  <p><strong>Theoretical framework:</strong> Social Cognitive Theory (Bandura 1986) — environmental norms shape internal identity; identity self-regulation determines behaviour. Identity theory (Stets &amp; Burke 2000) — identity is the self-standard against which behaviour is monitored.</p>
+  <p><strong>Conceptual framework claim:</strong> Peer GenAI norms (IV) reduce academic integrity identity (mediator, latent). Reduced AII predicts academic misconduct (DV). Discipline moderates the IV → mediator path — law students' AII is more resistant to peer norms than engineering students'.</p>
+  <p><strong>Hypothesis (moderated mediation):</strong> The indirect effect of peer GenAI norms on academic misconduct via AII (a×b path) is moderated by discipline such that the indirect effect is stronger for engineering than law students (PROCESS Model 7, bootstrapped conditional indirect effects).</p>
+  <div class="tbl"><table>
+    <tr><th>Variable</th><th>Type</th><th>Instrument</th><th>Items</th><th>Scoring</th></tr>
+    <tr><td>Peer GenAI norms</td><td class="td-iv">IV</td><td>Adapted social norms scale (Schultz 2007)</td><td>4 items: "Most of my peers use AI tools without declaring it." 7-point Likert.</td><td>Mean of 4 items. Higher = stronger perceived peer norm toward GenAI use.</td></tr>
+    <tr><td>Academic integrity identity (AII)</td><td class="td-med">Mediator (latent)</td><td>AIIS — Brunell et al. (2014). CFA required.</td><td>12 items. 5-point Likert.</td><td>Mean of 12 items. Higher = stronger integrity identity. CFA: loadings ≥ 0.60, α ≥ 0.75.</td></tr>
+    <tr><td>Academic misconduct</td><td class="td-dv">DV</td><td>AMIC-AI (Marsden 2022, adapted)</td><td>12 items. 5-point frequency scale.</td><td>Sum (0–48). Log-transform if skewed. Anonymous survey delivery.</td></tr>
+    <tr><td>Discipline</td><td class="td-mod">Moderator</td><td>Student enrolment record</td><td>3 categories: Law / Engineering / Arts &amp; Humanities</td><td>Dummy-coded (ref = Arts). Interacts with IV in moderation.</td></tr>
+    <tr><td>Year of study</td><td class="td-cov">Covariate</td><td>Self-report demographic item</td><td>1 item (Years 1–4)</td><td>Continuous. Entered in Step 1 of hierarchical regression.</td></tr>
+    <tr><td>Social desirability</td><td class="td-cov">Covariate</td><td>Marlowe-Crowne SD Scale (short, 10 items)</td><td>10 items. True/False.</td><td>Sum (0–10). Entered as covariate for DV to control response bias.</td></tr>
+  </table></div>
+  <p><strong>Analysis:</strong> PROCESS Model 7 (moderated mediation: moderator on a path). Bootstrap 5,000 iterations. Report conditional indirect effects at each discipline level. Visualise with Johnson-Neyman plot for the moderation region of significance.</p>
+</div></div>
+
+<div class="acc"><button class="acc-head" onclick="acc(this)">Full example 3: Teacher professional identity &amp; AI adoption — mixed methods (qual + quant) <span class="ic">+</span></button>
+<div class="acc-body">
+  <p><strong>Gap:</strong> Teachers' AI adoption decisions are modelled quantitatively (TAM) but the role of professional identity — a qualitative latent construct — in shaping or resisting adoption has not been integrated.</p>
+  <p><strong>Theoretical framework:</strong> TAM (Davis 1989) for quantitative strand. Narrative identity theory (Ricoeur 1991; Day et al. 2006) for qualitative strand. Mixed-methods integration: qualitative findings explain quantitative outliers (teachers with high PU but low adoption).</p>
+  <p><strong>Qualitative strand:</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Construct</th><th>Status</th><th>Explored via</th><th>Analysis</th></tr>
+    <tr><td>Teacher professional identity</td><td class="td-lat">Central latent (emergent)</td><td>Career narrative questions, metaphor elicitation</td><td>Narrative analysis; thematic coding (Braun &amp; Clarke 2006)</td></tr>
+    <tr><td>AI adoption barriers</td><td class="td-lat">Emergent category</td><td>"What would stop you using AI in class next month?"</td><td>Constant comparison; in vivo coding</td></tr>
+    <tr><td>Institutional support</td><td style="font-weight:600;color:var(--ctrl)">Contextual variable</td><td>Principal interview + policy document analysis</td><td>Case-level data — cross-case comparison</td></tr>
+  </table></div>
+  <p><strong>Quantitative strand:</strong></p>
+  <div class="tbl"><table>
+    <tr><th>Variable</th><th>Type</th><th>Instrument</th><th>Scoring</th></tr>
+    <tr><td>Perceived usefulness (PU)</td><td class="td-iv">IV (latent)</td><td>TAM-Teacher scale (Teo 2011) — 4 items, 7-point Likert</td><td>Mean of 4 items. CFA: loading ≥ 0.60.</td></tr>
+    <tr><td>Perceived ease of use (PEOU)</td><td class="td-iv">IV (latent)</td><td>TAM-Teacher scale — 4 items, 7-point Likert</td><td>Mean of 4 items.</td></tr>
+    <tr><td>Professional identity threat</td><td class="td-mod">Moderator (proxy)</td><td>3-item custom scale: "Using AI would make teachers like me less necessary." 7-point Likert.</td><td>Mean of 3 items. Pilot test α before use.</td></tr>
+    <tr><td>AI adoption intention</td><td class="td-dv">DV (latent)</td><td>TAM-Teacher scale — 3 items, 7-point Likert</td><td>Mean of 3 items. CFA required before regression.</td></tr>
+  </table></div>
+  <p><strong>Mixed-methods integration:</strong> Quantitative results identify teachers with high PU but low adoption intention — these are the TAM "outliers." Qualitative strand explains these outliers through professional identity threat narratives. Integration via joint display: quantitative outlier profile ↔ qualitative identity themes.</p>
+  <p><strong>Quantitative hypothesis:</strong> H₁: Professional identity threat significantly and negatively moderates the relationship between PU and AI adoption intention such that the PU→adoption path is weaker for teachers with higher identity threat scores.</p>
+</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SECTION 8 — COMMON MISTAKES
+════════════════════════════════════════════════ -->
+<div id="s8" class="section">
+<h2>Common mistakes — with diagnosis and fix</h2>
+
+<h3>Mistakes in frameworks</h3>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 1: the decoration diagram</span>
+  <h4>Drawing boxes and arrows without justification</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> A diagram with "AI" → "Learning" → "Outcomes" and nothing else. No conceptual definitions. No citations on any arrow. No explanation of what "AI" means as a variable.</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> It's a hypothesis diagram masquerading as a framework. Without justification, every arrow is just a guess. Reviewers will ask: "Why do you believe this arrow exists?"</p>
+  <div class="card card-good" style="margin-top:0.5rem">
+    <span class="badge b-good">fix</span>
+    <p style="font-size:13.5px;margin:0">For every arrow, write one sentence citing the theoretical or empirical basis. "AI scaffolding → metacognitive awareness: Azevedo (2008) showed AI tutoring increased metacognitive monitoring in 73% of sessions; this is theoretically consistent with Vygotsky's scaffolding theory."</p>
+  </div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 2: the literature map</span>
+  <h4>Presenting others' frameworks as your own</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> "TAM explains technology acceptance. TAM is therefore used as the framework." Then a copy of Davis's original TAM diagram.</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> TAM is the theoretical framework — your contribution is the <em>application and extension</em> of TAM to your specific context. Show how your study extends, tests, or challenges TAM in an AI education context. Add constructs that TAM didn't include but your study does (e.g., trust, transparency, identity threat).</p>
+</div>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 3: framework-method mismatch</span>
+  <h4>Drawing a variable-based framework for a qualitative study</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> A researcher doing grounded theory presents a pre-study framework with IVs and DVs in boxes with directional arrows. Then conducts qualitative interviews.</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> Grounded theory is inductive — the framework EMERGES from data. Presenting a definitive framework before data collection closes off the inductive process and introduces confirmation bias. For grounded theory, show a sensitising concept map with soft, tentative connections, not fixed arrows.</p>
+</div>
+
+<h3>Mistakes in operationalization</h3>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 4: measuring a latent with one item</span>
+  <h4>Single-item operationalization of complex constructs</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> "Trust was measured using the question: 'Do you trust this AI? (Yes/No).'"</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> Trust is multidimensional (competence, benevolence, integrity). One binary item cannot capture its range or dimensions. No reliability can be assessed. Cannot run CFA. Results are meaningless.</p>
+  <div class="card card-good" style="margin-top:0.5rem"><span class="badge b-good">fix</span><p style="font-size:13.5px;margin:0">Use a validated multi-item scale (≥ 5 items per dimension). Run CFA before analysis. Report α, AVE, composite reliability. Never operationalise a latent construct with fewer than 3 indicators per factor — and 5+ is preferred.</p></div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 5: conceptual definition = operational definition</span>
+  <h4>Writing the same definition twice</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> "Intrinsic motivation is operationalised as the student's intrinsic motivation toward learning, measured using a motivation questionnaire."</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> The conceptual def. is circular; the operational def. names no instrument, no items, no scale, no scoring. Neither definition is usable.</p>
+  <div class="card card-good" style="margin-top:0.5rem"><span class="badge b-good">fix</span><p style="font-size:13.5px;margin:0"><strong>Conceptual:</strong> "The tendency to engage in learning for inherent interest and enjoyment, independent of external reward (Ryan &amp; Deci 2000)." <strong>Operational:</strong> "Measured using the IMI Interest/Enjoyment subscale (Ryan et al. 1991) — 7 items, 7-point Likert, scored as mean (1–7); two items reverse-coded. Higher = greater IM. CFA to confirm unidimensionality."</p></div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 6: no manipulation check</span>
+  <h4>Claiming you manipulated the IV without checking it worked</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> Group A was assigned "high AI autonomy" but no check was made that participants experienced the AI as high-autonomy.</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> If the manipulation didn't work as intended, any null result is uninterpretable. Did AI autonomy not affect outcomes, or did participants in the "high autonomy" condition not actually experience high autonomy?</p>
+  <div class="card card-good" style="margin-top:0.5rem"><span class="badge b-good">fix</span><p style="font-size:13.5px;margin:0">Always include a manipulation check item. "On a scale of 1–7, how much did the AI system control your learning path?" Means should differ significantly across conditions and in the expected direction. Report the manipulation check before reporting main outcomes.</p></div>
+</div>
+
+<div class="card card-bad">
+  <span class="badge b-bad">mistake 7: using a non-validated adapted scale without re-validating</span>
+  <h4>Adapting a scale and assuming it still works</h4>
+  <p style="font-size:13.5px"><strong>What it looks like:</strong> "We adapted the McKnight Trust Scale for AI context by replacing 'website' with 'AI tutor' in all 15 items. We then used it without further testing."</p>
+  <p style="font-size:13.5px"><strong>Why it fails:</strong> Adaptation changes the psychometric properties. What worked for "website trust" may not work for "AI trust." You must re-run CFA on your adapted scale with your population before use.</p>
+  <div class="card card-good" style="margin-top:0.5rem"><span class="badge b-good">fix</span><p style="font-size:13.5px;margin:0">Pilot your adapted scale with 100–150 participants from your target population. Run CFA: confirm factor structure, loadings ≥ 0.60, α ≥ 0.70, AVE ≥ 0.50. Report pilot results in your methodology chapter before reporting main study findings.</p></div>
+</div>
+
+<div class="card card-note" style="margin-top:1.5rem">
+  <span class="badge b-note">final principle — Creswell &amp; Leedy</span>
+  <p style="margin:0;font-size:14px"><strong>Creswell (2014, p.52):</strong> "The conceptual framework connects the researcher's worldview, the existing literature, and the specific design of the study." <strong>Leedy &amp; Ormrod (2019, p.64):</strong> "A variable that cannot be measured cannot be studied. The operational definition is the bridge between the concept and the data." Every concept needs a definition. Every definition needs an instrument. Every instrument needs validation. This chain is non-negotiable.</p>
+</div>
+</div>
+
+</div><!-- .wrap -->
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('#nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function acc(btn) {
+  const body = btn.nextElementSibling;
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.acc-body.open').forEach(el => {
+    el.classList.remove('open');
+    if (el.previousElementSibling) {
+      el.previousElementSibling.classList.remove('open');
+      const ic = el.previousElementSibling.querySelector('.ic');
+      if (ic) ic.textContent = '+';
+    }
+  });
+  if (!isOpen) {
+    body.classList.add('open');
+    btn.classList.add('open');
+    const ic = btn.querySelector('.ic');
+    if (ic) ic.textContent = '×';
+  }
+}
+</script>
+</body>
+</html>
